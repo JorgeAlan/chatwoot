@@ -8,6 +8,7 @@ import DashboardApps from './DashboardApps/Index.vue';
 import Slack from './Slack.vue';
 import SettingsContent from '../Wrapper.vue';
 import Linear from './Linear.vue';
+import Plane from './Plane.vue';
 import Notion from './Notion.vue';
 import Shopify from './Shopify.vue';
 
@@ -90,6 +91,14 @@ export default {
             permissions: ['administrator'],
           },
           props: route => ({ code: route.query.code }),
+        },
+        {
+          path: 'plane',
+          name: 'settings_integrations_plane',
+          component: Plane,
+          meta: {
+            permissions: ['administrator'],
+          },
         },
         {
           path: 'notion',

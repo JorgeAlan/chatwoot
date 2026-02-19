@@ -54,6 +54,8 @@ class Integrations::App
       GlobalConfigService.load('SLACK_CLIENT_SECRET', nil).present?
     when 'linear'
       account.feature_enabled?('linear_integration') && GlobalConfigService.load('LINEAR_CLIENT_ID', nil).present?
+    when 'plane'
+      true
     when 'shopify'
       shopify_enabled?(account)
     when 'leadsquared'
@@ -84,6 +86,8 @@ class Integrations::App
       account.webhooks.exists?
     when 'dashboard_apps'
       account.dashboard_apps.exists?
+    when 'plane'
+      account.plane_integration.present?
     else
       account.hooks.exists?(app_id: id)
     end

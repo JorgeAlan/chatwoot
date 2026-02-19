@@ -331,6 +331,17 @@ Rails.application.routes.draw do
                 get :linked_issues
               end
             end
+            resource :plane, controller: 'plane', only: [:show, :create, :destroy] do
+              collection do
+                get :projects
+                get 'projects/:project_id/states', action: :states
+                get 'projects/:project_id/work_items/search', action: :search_work_items
+                post :create_work_item
+                post :link_work_item
+                get :linked_work_item
+                delete :unlink_work_item
+              end
+            end
             resource :notion, controller: 'notion', only: [] do
               collection do
                 delete :destroy
@@ -564,6 +575,7 @@ Rails.application.routes.draw do
   get 'webhooks/instagram', to: 'webhooks/instagram#verify'
   post 'webhooks/instagram', to: 'webhooks/instagram#events'
   post 'webhooks/tiktok', to: 'webhooks/tiktok#events'
+  post 'webhooks/plane', to: 'webhooks/plane#events'
 
   namespace :twitter do
     resource :callback, only: [:show]

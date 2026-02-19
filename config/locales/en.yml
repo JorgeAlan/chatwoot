@@ -265,6 +265,10 @@ en:
         issue_created: 'Linear issue %{issue_id} was created by %{user_name}'
         issue_linked: 'Linear issue %{issue_id} was linked by %{user_name}'
         issue_unlinked: 'Linear issue %{issue_id} was unlinked by %{user_name}'
+      plane:
+        work_item_created: 'Plane work item %{work_item_id} was created by %{user_name}'
+        work_item_linked: 'Plane work item %{work_item_id} was linked by %{user_name}'
+        work_item_unlinked: 'Plane work item %{work_item_id} was unlinked by %{user_name}'
       csat:
         not_sent_due_to_messaging_window: 'CSAT survey not sent due to outgoing message restrictions'
       auto_resolve:
@@ -329,6 +333,10 @@ en:
       name: 'Linear'
       short_description: 'Create and link Linear issues directly from conversations.'
       description: 'Create issues in Linear directly from your conversation window. Alternatively, link existing Linear issues for a more streamlined and efficient issue tracking process.'
+    plane:
+      name: 'Plane'
+      short_description: 'Create and link Plane work items directly from conversations.'
+      description: 'Create work items in Plane directly from your conversation window, or link existing ones to keep product and support in sync.'
     notion:
       name: 'Notion'
       short_description: 'Integrate databases, documents and pages directly with Captain.'

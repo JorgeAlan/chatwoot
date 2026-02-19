@@ -355,6 +355,67 @@
         "BUTTON_TEXT": "Connect Linear workspace"
       }
     },
+    "PLANE": {
+      "ADD_OR_LINK_BUTTON": "Create/Link Plane Work Item",
+      "NO_LINKED_WORK_ITEM": "No linked work item found",
+      "OPEN_IN_PLANE": "Open in Plane",
+      "RESYNC": "Resync",
+      "UNLINK": "Unlink",
+      "UNLINK_SUCCESS": "Work item unlinked successfully",
+      "UNLINK_ERROR": "Unable to unlink work item, please try again",
+      "NO_TITLE": "Untitled work item",
+      "CANCEL": "Cancel",
+      "MODAL": {
+        "TITLE": "Create/link Plane work item",
+        "DESCRIPTION": "Create work items from the conversation context, or link an existing one."
+      },
+      "CREATE": {
+        "TAB": "Create",
+        "PROJECT": "Project",
+        "SELECT_PROJECT": "Select project",
+        "TITLE": "Title",
+        "TITLE_PLACEHOLDER": "Enter title",
+        "DESCRIPTION": "Description",
+        "DESCRIPTION_PLACEHOLDER": "Optional override. If empty, Chatwoot will use the latest inbound message.",
+        "BUTTON": "Create",
+        "SUCCESS": "Work item created successfully",
+        "ERROR": "There was an error creating the work item, please try again",
+        "LOADING_PROJECTS_ERROR": "There was an error fetching Plane projects, please try again",
+        "DEFAULT_TITLE": "Conversation (#{conversationId}) with {name}"
+      },
+      "LINK": {
+        "TAB": "Link",
+        "PROJECT": "Project",
+        "SELECT_PROJECT": "Select project",
+        "SEARCH": "Search work items",
+        "SEARCH_PLACEHOLDER": "Search by ID or title",
+        "SEARCH_BUTTON": "Search",
+        "EMPTY": "No work items found",
+        "BUTTON": "Link",
+        "SUCCESS": "Work item linked successfully",
+        "ERROR": "There was an error linking the work item, please try again",
+        "LOADING_PROJECTS_ERROR": "There was an error fetching Plane projects, please try again",
+        "SEARCH_ERROR": "There was an error searching Plane work items, please try again"
+      },
+      "SETTINGS": {
+        "TITLE": "Plane",
+        "DESCRIPTION": "Configure Plane credentials per account. All calls run server-side so API keys stay private.",
+        "BASE_URL": "Plane base URL",
+        "WORKSPACE": "Workspace slug",
+        "API_KEY": "API key",
+        "WEBHOOK_SECRET": "Webhook secret",
+        "DEFAULT_PROJECT": "Default project id (optional)",
+        "KEEP_SECRET": "Keep existing secret",
+        "SAVE": "Save",
+        "DISCONNECT": "Disconnect"
+      },
+      "CTA": {
+        "TITLE": "Connect to Plane",
+        "AGENT_DESCRIPTION": "Plane is not connected. Ask your administrator to configure the integration.",
+        "DESCRIPTION": "Plane is not connected. Click below to configure workspace credentials.",
+        "BUTTON_TEXT": "Configure Plane"
+      }
+    },
     "NOTION": {
       "DELETE": {
         "TITLE": "Are you sure you want to delete the Notion integration?",

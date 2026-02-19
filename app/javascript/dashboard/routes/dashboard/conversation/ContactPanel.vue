@@ -23,6 +23,8 @@ import ShopifyOrdersList from 'dashboard/components/widgets/conversation/Shopify
 import SidebarActionsHeader from 'dashboard/components-next/SidebarActionsHeader.vue';
 import LinearIssuesList from 'dashboard/components/widgets/conversation/linear/IssuesList.vue';
 import LinearSetupCTA from 'dashboard/components/widgets/conversation/linear/LinearSetupCTA.vue';
+import PlaneWorkItemsList from 'dashboard/components/widgets/conversation/plane/WorkItemsList.vue';
+import PlaneSetupCTA from 'dashboard/components/widgets/conversation/plane/PlaneSetupCTA.vue';
 
 const props = defineProps({
   conversationId: {
@@ -72,6 +74,13 @@ const isLinearClientIdConfigured = computed(() => {
 const isLinearConnected = computed(
   () => linearIntegration.value?.enabled || false
 );
+
+const planeIntegration = useFunctionGetter(
+  'integrations/getIntegration',
+  'plane'
+);
+
+const isPlaneConnected = computed(() => planeIntegration.value?.enabled || false);
 
 const store = useStore();
 const currentChat = useMapGetter('getSelectedChat');
@@ -125,8 +134,8 @@ onMounted(() => {
   conversationSidebarItems.value = conversationSidebarItemsOrder.value;
   getContactDetails();
   store.dispatch('attributes/get', 0);
-  // Load integrations to ensure linear integration state is available
-  store.dispatch('integrations/get', 'linear');
+  // Load integrations to ensure sidebar integration state is available
+  store.dispatch('integrations/get');
 });
 </script>
 
@@ -267,6 +276,20 @@ onMounted(() => {
             >
               <LinearSetupCTA v-if="!isLinearConnected" />
               <LinearIssuesList v-else :conversation-id="conversationId" />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'plane_work_items'">
+            <AccordionItem
+              :title="$t('CONVERSATION_SIDEBAR.ACCORDION.PLANE_WORK_ITEMS')"
+              :is-open="isContactSidebarItemOpen('is_plane_work_items_open')"
+              compact
+              @toggle="
+                value =>
+                  toggleSidebarUIState('is_plane_work_items_open', value)
+              "
+            >
+              <PlaneSetupCTA v-if="!isPlaneConnected" />
+              <PlaneWorkItemsList v-else :conversation-id="conversationId" />
             </AccordionItem>
           </div>
           <div
